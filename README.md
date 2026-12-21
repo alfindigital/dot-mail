@@ -4,7 +4,7 @@
 
 Type a Gmail username and get every valid dot variation of it (`john.doe`, `j.ohn.doe`, `johndoe`, and so on). Gmail ignores dots, so all of them reach the same inbox. Useful for signing up to several services with one Gmail account, filtering mail by alias, or testing forms.
 
-**Coba langsung / Try it: https://dotmail.alfindigital.com**
+**Coba langsung (try it live): https://dotmail.alfindigital.com**
 
 ## Features
 
@@ -23,7 +23,7 @@ This repo uses bun (`bun.lock`).
 git clone https://github.com/alfindigital/dot-mail.git
 cd dot-mail
 bun install
-bun run dev      # http://localhost:3000
+bun run dev
 ```
 
 Other scripts: `bun run lint`, `bun run build`, `bun run test:e2e` (Playwright), `bun run validate:jsonld`.
