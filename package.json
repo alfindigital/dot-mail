@@ -9,7 +9,16 @@
     "type": "git",
     "url": "https://github.com/alfindigital/dot-mail.git"
   },
-  "keywords": ["gmail", "dot-trick", "email", "alias", "generator", "tanstack", "react", "pwa"],
+  "keywords": [
+    "gmail",
+    "dot-trick",
+    "email",
+    "alias",
+    "generator",
+    "tanstack",
+    "react",
+    "pwa"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite dev",
@@ -46,7 +55,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.13.1",
+    "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
