@@ -23,6 +23,24 @@ for (const vp of VIEWPORTS) {
       expect(await noHorizontalOverflow(page)).toBeLessThanOrEqual(1);
     });
 
+    test("accepts a pasted Gmail address", async ({ page }) => {
+      await page.goto("/");
+      const input = page.getByPlaceholder("e.g. one");
+      await input.fill("john.doe@gmail.com");
+      await expect(input).toHaveValue("john.doe");
+      await page.getByRole("button", { name: /Generate/ }).click();
+      await expect(page.getByRole("heading", { name: /64 variations/ })).toBeVisible();
+    });
+
+    test("accepts a Googlemail address", async ({ page }) => {
+      await page.goto("/");
+      const input = page.getByPlaceholder("e.g. one");
+      await input.fill("ALICE@GOOGLEMAIL.COM");
+      await expect(input).toHaveValue("alice");
+      await page.getByRole("button", { name: /Generate/ }).click();
+      await expect(page.getByRole("heading", { name: /16 variations/ })).toBeVisible();
+    });
+
     test("deep link ?u= auto-generates", async ({ page }) => {
       await page.goto("/?u=andi");
       await expect(page.getByRole("heading", { name: /variations/ })).toBeVisible();

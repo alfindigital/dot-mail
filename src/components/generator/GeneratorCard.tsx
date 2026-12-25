@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { countVariants, generateDotVariants, validateUsername } from "@/lib/dot-variants";
+import {
+  countVariants,
+  generateDotVariants,
+  stripGmailDomain,
+  validateUsername,
+} from "@/lib/dot-variants";
 import { useT } from "@/lib/i18n";
 import { ArrowRight } from "lucide-react";
 
@@ -61,7 +66,7 @@ export function GeneratorCard({ onGenerate, externalValue }: Props) {
   // commit wipes the DOM value and the field appears to clear itself).
   useEffect(() => {
     const typed = inputRef.current?.value;
-    if (typed) setValue(typed.toLowerCase());
+    if (typed) setValue(stripGmailDomain(typed.toLowerCase()));
   }, []);
 
   useEffect(() => {
@@ -88,9 +93,9 @@ export function GeneratorCard({ onGenerate, externalValue }: Props) {
     e.preventDefault();
     setTouched(true);
     const raw = inputRef.current?.value ?? value;
-    const normalized = raw.trim().toLowerCase();
+    const normalized = stripGmailDomain(raw.trim().toLowerCase());
     if (normalized !== value) setValue(normalized);
-    runGenerate(raw);
+    runGenerate(normalized);
   }
 
   const showError = (touched || value.length > 0) && !validation.valid;
@@ -112,7 +117,7 @@ export function GeneratorCard({ onGenerate, externalValue }: Props) {
               autoCapitalize="off"
               spellCheck={false}
               value={value}
-              onChange={(e) => setValue(e.target.value.toLowerCase())}
+              onChange={(e) => setValue(stripGmailDomain(e.target.value.toLowerCase()))}
               onBlur={() => setTouched(true)}
               placeholder={t.placeholder}
               className="border-0 bg-transparent focus-visible:ring-0 text-base h-12 px-4"

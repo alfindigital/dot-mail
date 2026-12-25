@@ -8,13 +8,14 @@ Fully client-side: no server, no database, no login. Your input and results neve
 
 ## Pages
 
-- [Home - Dot Trick Generator](/): Main generator with FAQ and use cases.
-- [Info & Help](/info): How to use, why to use, and FAQ.
-- [Articles](/articles): Guides about the Gmail dot trick.
-- [Filter Gmail with dots](/articles/filter-gmail-with-dots)
-- [Does the dot trick still work in 2026](/articles/does-gmail-dot-trick-still-work-2026)
-- [Detect email leaks](/articles/detect-email-leaks)
-- [Sitemap](/sitemap.xml): Indexed URLs.
+- [Home - Dot Trick Generator](https://dotmail.alfindigital.com/): Main generator with FAQ and use cases.
+- [Info & Help](https://dotmail.alfindigital.com/info): How to use, why to use, and FAQ.
+- [Articles](https://dotmail.alfindigital.com/articles): Guides about the Gmail dot trick.
+- [Filter Gmail with dots](https://dotmail.alfindigital.com/articles/filter-gmail-with-dots)
+- [Does the dot trick still work in 2026](https://dotmail.alfindigital.com/articles/does-gmail-dot-trick-still-work-2026)
+- [Detect email leaks](https://dotmail.alfindigital.com/articles/detect-email-leaks)
+- [Gmail dot trick vs temporary email](https://dotmail.alfindigital.com/articles/dot-trick-vs-temp-mail)
+- [Sitemap](https://dotmail.alfindigital.com/sitemap.xml): Indexed URLs.
 
 ## Key Facts
 

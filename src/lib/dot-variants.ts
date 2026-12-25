@@ -48,8 +48,13 @@ export type ValidationResult =
   | { valid: true; username: string }
   | { valid: false; code: ValidationError };
 
+/** Remove a trailing Gmail domain from a pasted or typed address. */
+export function stripGmailDomain(value: string): string {
+  return value.replace(/@(?:gmail|googlemail)\.com$/, "");
+}
+
 export function validateUsername(raw: string): ValidationResult {
-  const input = raw.trim().toLowerCase();
+  const input = stripGmailDomain(raw.trim().toLowerCase());
   if (input.length === 0) return { valid: false, code: "empty" };
   if (!/^[a-z0-9.]+$/.test(input)) return { valid: false, code: "charset" };
   if (input.startsWith(".") || input.endsWith(".") || input.includes(".."))
