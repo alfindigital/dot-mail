@@ -137,6 +137,11 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
     setVisibleCount(PAGE_SIZE);
   }
 
+  function clearSearch() {
+    updateSearch("");
+    searchRef.current?.focus();
+  }
+
   function toggleOne(v: string) {
     setSelected((prev) => {
       const next = new Set(prev);
@@ -277,7 +282,15 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
             type="search"
             value={search}
             onChange={(e) => updateSearch(e.target.value)}
-            aria-describedby="results-match-count"
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && search) {
+                e.preventDefault();
+                clearSearch();
+              }
+            }}
+            aria-describedby={
+              search ? "results-match-count results-search-hint" : "results-match-count"
+            }
             aria-controls="generated-addresses"
             placeholder={t.searchResults}
             autoComplete="off"
@@ -289,10 +302,7 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
             <Button
               type="button"
               variant="ghost"
-              onClick={() => {
-                updateSearch("");
-                searchRef.current?.focus();
-              }}
+              onClick={clearSearch}
               aria-label={t.clearSearch}
               className="absolute right-0 top-0 h-11 w-11 rounded-xl p-0 text-muted-foreground"
             >
@@ -323,6 +333,11 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
             </Button>
           )}
         </div>
+        {search && (
+          <p id="results-search-hint" className="mt-2 text-xs text-muted-foreground">
+            {t.searchEscapeHint}
+          </p>
+        )}
       </div>
 
       {/* Labeling toolbar (icons only) */}

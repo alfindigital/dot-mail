@@ -32,6 +32,7 @@ export interface Dict {
   resultsCount: (n: number) => string;
   searchResults: string;
   clearSearch: string;
+  searchEscapeHint: string;
   generatedAddresses: string;
   matchesCount: (matches: number, total: number) => string;
   noSearchMatches: string;
@@ -111,6 +112,7 @@ export const t: Dict = {
   resultsCount: (n) => `${n.toLocaleString("en-US")} variations`,
   searchResults: "Search generated addresses",
   clearSearch: "Clear search",
+  searchEscapeHint: "Esc to clear",
   generatedAddresses: "Generated addresses",
   matchesCount: (matches, total) =>
     `${matches.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} addresses match`,
