@@ -30,6 +30,11 @@ export interface Dict {
   errors: Record<ValidationError, string>;
   // Results
   resultsCount: (n: number) => string;
+  searchResults: string;
+  clearSearch: string;
+  generatedAddresses: string;
+  matchesCount: (matches: number, total: number) => string;
+  noSearchMatches: string;
   copySelected: string;
   copyAll: string;
   copyFilter: string;
@@ -102,6 +107,12 @@ export const t: Dict = {
     maxLen: "Max 18 characters - beyond that the combination count is too large.",
   },
   resultsCount: (n) => `${n.toLocaleString("en-US")} variations`,
+  searchResults: "Search generated addresses",
+  clearSearch: "Clear search",
+  generatedAddresses: "Generated addresses",
+  matchesCount: (matches, total) =>
+    `${matches.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} addresses match`,
+  noSearchMatches: "No addresses match your search. Try a different search or clear it.",
   copySelected: "Copy",
   copyAll: "Copy all",
   copyFilter: "Copy Gmail filter",

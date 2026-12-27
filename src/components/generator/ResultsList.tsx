@@ -5,7 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { dotCount } from "@/lib/dot-variants";
 import { useT } from "@/lib/i18n";
 import { setLabels as persistLabels } from "@/lib/recent-usernames";
-import { Check, Copy, Download, Filter, Share2, Tag, Trash2 } from "lucide-react";
+import { Check, Copy, Download, Filter, Search, Share2, Tag, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 interface Props {
@@ -103,6 +103,8 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
   const [labels, setLabelsState] = useState<Record<string, string>>(initialLabels ?? {});
   const [labelDraft, setLabelDraft] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [search, setSearch] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   const firstRender = useRef(true);
 
   useEffect(() => {
@@ -110,6 +112,7 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
     setLabelsState(initialLabels ?? {});
     setLabelDraft("");
     setVisibleCount(PAGE_SIZE);
+    setSearch("");
   }, [username, variants, initialLabels]);
 
   // Persist labels to history (skip first mount echo).
@@ -121,7 +124,18 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
     persistLabels(username, labels);
   }, [labels, username]);
 
-  const visible = useMemo(() => variants.slice(0, visibleCount), [variants, visibleCount]);
+  const filtered = useMemo(() => {
+    const query = search.toLowerCase();
+    return query
+      ? variants.filter((v) => `${v}@gmail.com`.toLowerCase().includes(query))
+      : variants;
+  }, [variants, search]);
+  const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+
+  function updateSearch(value: string) {
+    setSearch(value);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   function toggleOne(v: string) {
     setSelected((prev) => {
@@ -179,7 +193,7 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
   if (variants.length === 0) return null;
 
   const hasLabels = Object.keys(labels).length > 0;
-  const hasMore = visibleCount < variants.length;
+  const hasMore = visibleCount < filtered.length;
 
   return (
     <section className="mt-8" data-results-section>
@@ -242,6 +256,55 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
         </div>
       </div>
 
+      <div className="mb-4">
+        <label htmlFor="results-search" className="sr-only">
+          {t.searchResults}
+        </label>
+        <div className="relative">
+          <Search
+            aria-hidden="true"
+            className="absolute left-3 top-3.5 size-4 text-muted-foreground pointer-events-none"
+          />
+          <Input
+            id="results-search"
+            ref={searchRef}
+            type="search"
+            value={search}
+            onChange={(e) => updateSearch(e.target.value)}
+            aria-describedby="results-match-count"
+            aria-controls="generated-addresses"
+            placeholder={t.searchResults}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            className="h-11 rounded-xl bg-background pl-10 pr-12 [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {search && (
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                updateSearch("");
+                searchRef.current?.focus();
+              }}
+              aria-label={t.clearSearch}
+              className="absolute right-0 top-0 h-11 w-11 rounded-xl p-0 text-muted-foreground"
+            >
+              <X aria-hidden="true" className="size-4" />
+            </Button>
+          )}
+        </div>
+        <p
+          id="results-match-count"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-2 text-xs text-muted-foreground"
+        >
+          {t.matchesCount(filtered.length, variants.length)}
+        </p>
+      </div>
+
       {/* Labeling toolbar (icons only) */}
       {selected.size > 0 && (
         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -281,7 +344,18 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
         </div>
       )}
 
-      <div className="rounded-2xl border border-border bg-card overflow-hidden" role="list">
+      {filtered.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-border bg-muted/20 px-6 py-8 text-center text-sm text-muted-foreground">
+          {t.noSearchMatches}
+        </div>
+      )}
+      <div
+        id="generated-addresses"
+        className="rounded-2xl border border-border bg-card overflow-hidden"
+        role="list"
+        aria-label={t.generatedAddresses}
+        hidden={filtered.length === 0}
+      >
         {visible.map((v, pos) => {
           const isSelected = selected.has(v);
           const label = labels[v];
@@ -334,11 +408,11 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
       {hasMore && (
         <div className="mt-4 flex justify-center">
           <Button
-            onClick={() => setVisibleCount((n) => Math.min(n + PAGE_SIZE, variants.length))}
+            onClick={() => setVisibleCount((n) => Math.min(n + PAGE_SIZE, filtered.length))}
             variant="outline"
             className="rounded-xl h-10 px-6"
           >
-            {t.loadMore} ({(variants.length - visibleCount).toLocaleString("en-US")})
+            {t.loadMore} ({(filtered.length - visibleCount).toLocaleString("en-US")})
           </Button>
         </div>
       )}
