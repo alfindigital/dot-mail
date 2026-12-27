@@ -37,6 +37,8 @@ export interface Dict {
   noSearchMatches: string;
   copySelected: string;
   copyAll: string;
+  copyAllHint: string;
+  copyMatches: (n: number) => string;
   copyFilter: string;
   copyFilterHint: string;
   filterCopied: string;
@@ -115,6 +117,8 @@ export const t: Dict = {
   noSearchMatches: "No addresses match your search. Try a different search or clear it.",
   copySelected: "Copy",
   copyAll: "Copy all",
+  copyAllHint: "Copy the full list of generated addresses, regardless of search",
+  copyMatches: (n) => `Copy matches (${n.toLocaleString("en-US")})`,
   copyFilter: "Copy Gmail filter",
   copyFilterHint: "Paste into Gmail search to filter all these addresses at once.",
   filterCopied: "Gmail filter query copied - paste in Gmail search",

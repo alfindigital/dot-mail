@@ -154,6 +154,11 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
     return safeCopy(emailsFor(variants), t.copiedN(variants.length), t.copyFailed);
   }
 
+  function copyMatches() {
+    if (filtered.length === 0) return;
+    return safeCopy(emailsFor(filtered), t.copiedN(filtered.length), t.copyFailed);
+  }
+
   function copyFilterQuery() {
     const list = selected.size > 0 ? [...selected] : variants;
     const query = `to:(${list.map((v) => `${v}@gmail.com`).join(" OR ")})`;
@@ -201,7 +206,7 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
         <h2 className="font-serif text-2xl sm:text-3xl text-foreground whitespace-nowrap">
           {t.resultsCount(variants.length)}
         </h2>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           {selected.size > 0 && (
             <Button
               onClick={() =>
@@ -238,11 +243,12 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
           <Button
             onClick={copyAll}
             variant="outline"
-            className="rounded-xl h-10 w-10 p-0"
-            title={t.copyAll}
+            className={`rounded-xl h-10 ${search ? "px-3" : "w-10 p-0"}`}
+            title={t.copyAllHint}
             aria-label={t.copyAll}
           >
             <Copy className="size-4" />
+            {search && <span>{t.copyAll}</span>}
           </Button>
           <Button
             onClick={downloadCsv}
@@ -294,15 +300,29 @@ export function ResultsList({ variants, username, initialLabels }: Props) {
             </Button>
           )}
         </div>
-        <p
-          id="results-match-count"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-2 text-xs text-muted-foreground"
-        >
-          {t.matchesCount(filtered.length, variants.length)}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p
+            id="results-match-count"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="text-xs text-muted-foreground"
+          >
+            {t.matchesCount(filtered.length, variants.length)}
+          </p>
+          {search && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={filtered.length === 0}
+              onClick={copyMatches}
+              className="h-11 rounded-xl px-3"
+            >
+              <Copy aria-hidden="true" className="size-4" />
+              <span className="tabular-nums">{t.copyMatches(filtered.length)}</span>
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Labeling toolbar (icons only) */}

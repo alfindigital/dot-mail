@@ -20,11 +20,15 @@ async def check(browser, width, height):
         await expect(status).to_have_text("32 of 32 addresses match")
         await expect(rows).to_have_count(20)
 
+        await expect(page.get_by_role("button", name="Copy matches", exact=False)).to_have_count(0)
+
         # A result on the last unrendered page must still be searchable; dots are literal.
         await search.fill("A.B.C.D.E.F@GMAIL.COM")
         await expect(status).to_have_text("1 of 32 addresses match")
         await expect(rows).to_have_count(1)
         await expect(rows).to_have_attribute("aria-label", "Select a.b.c.d.e.f@gmail.com")
+        await page.get_by_role("button", name="Copy matches (1)", exact=True).click()
+        assert await page.evaluate("navigator.clipboard.readText()") == "a.b.c.d.e.f@gmail.com"
         await rows.get_by_role("button", name="Copy", exact=True).click()
         assert await page.evaluate("navigator.clipboard.readText()") == "a.b.c.d.e.f@gmail.com"
         await rows.click()
@@ -56,9 +60,11 @@ async def check(browser, width, height):
         await expect(status).to_have_text("0 of 32 addresses match")
         await expect(page.get_by_text("No addresses match your search. Try a different search or clear it.", exact=True)).to_be_visible()
         await expect(rows).to_have_count(0)
+        await expect(page.get_by_role("button", name="Copy matches (0)", exact=True)).to_be_disabled()
         await page.get_by_role("button", name="Clear search", exact=True).focus()
         await page.keyboard.press("Enter")
         await expect(search).to_have_value("")
+        await expect(page.get_by_role("button", name="Copy matches", exact=False)).to_have_count(0)
         await expect(search).to_be_focused()
         await expect(rows).to_have_count(20)
         print(f"check ok ({width}px): empty state, keyboard clear, and focus restoration")
@@ -79,6 +85,19 @@ async def check(browser, width, height):
         await search.fill("A.B")
         await expect(status).to_have_text("32 of 64 addresses match")
         await expect(rows).to_have_count(20)
+        await page.get_by_role("button", name="Copy matches (32)", exact=True).click()
+        copied_matches = await page.evaluate("navigator.clipboard.readText()")
+        expected_matches = []
+        for mask in range(64):
+            variant = "a"
+            for gap, char in enumerate("bcdefg"):
+                variant += ("." if mask & (1 << gap) else "") + char
+            if "a.b" in variant:
+                expected_matches.append(variant + "@gmail.com")
+        assert copied_matches == "\n".join(expected_matches)
+        await page.get_by_role("button", name="Copy all", exact=True).click()
+        assert len((await page.evaluate("navigator.clipboard.readText()")).splitlines()) == 64
+        print(f"check ok ({width}px): Copy matches includes all 32 matches across pages; Copy all includes 64")
         await page.get_by_role("button", name="Load more (12)", exact=True).click()
         await expect(rows).to_have_count(32)
         await search.fill("A.B.C")
