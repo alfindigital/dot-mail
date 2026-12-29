@@ -42,7 +42,17 @@ async def check(browser, width, height):
         ).to_be_visible()
         print(f"check ok ({width}px): changing username clears stale results and copying")
 
-        await generate.click()
+        await username.fill("a")
+        await username.press("Enter")
+        await expect(
+            page.get_by_text("At least 2 characters (without dots).", exact=True)
+        ).to_be_visible()
+        await expect(results).to_have_count(0)
+        await expect(copy_all).to_have_count(0)
+        print(f"check ok ({width}px): Enter applies validation without restoring stale results")
+
+        await username.fill("alice")
+        await username.press("Enter")
         await expect(page.get_by_role("heading", name="16 variations", exact=True)).to_be_visible()
         await expect(results.get_by_role("listitem")).to_have_count(16)
         await expect(
@@ -57,7 +67,7 @@ async def check(browser, width, height):
             "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
         )
         assert not errors, errors
-        print(f"check ok ({width}px): Generate restores only new results and active copy controls")
+        print(f"check ok ({width}px): Enter regenerates only new results and active copy controls")
     except Exception:
         print("FAILED at", page.url)
         print(await page.locator("body").aria_snapshot())
