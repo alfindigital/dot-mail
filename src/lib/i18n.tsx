@@ -23,6 +23,7 @@ export interface Dict {
   trustBadge: string;
   // Generator
   inputLabel: string;
+  usernameEnterHint: string;
   placeholder: string;
   generate: string;
   combosReady: string;
@@ -98,6 +99,7 @@ export const t: Dict = {
   heroSubtitle: "Gmail ignores dots in usernames - every variation lands in the same inbox.",
   trustBadge: "100% private, runs in your browser.",
   inputLabel: "Your Gmail username",
+  usernameEnterHint: "Tekan Enter untuk membuat variasi",
   placeholder: "e.g. one",
   generate: "Generate",
   combosReady: "combinations ready",

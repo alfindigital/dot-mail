@@ -106,7 +106,8 @@ export function GeneratorCard({ onGenerate, onUsernameChange, externalValue }: P
     <form onSubmit={handleSubmit} className="w-full" data-generator-form>
       <div className="rounded-2xl border border-border bg-card p-5 sm:p-7 shadow-sm">
         <label htmlFor="username" className="sr-only">
-          {t.inputLabel}
+          <span id="username-label">{t.inputLabel}</span>
+          <span id="username-enter-hint">{t.usernameEnterHint}</span>
         </label>
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1 flex items-stretch rounded-xl border border-input bg-background focus-within:ring-2 focus-within:ring-ring focus-within:border-ring transition">
@@ -114,6 +115,8 @@ export function GeneratorCard({ onGenerate, onUsernameChange, externalValue }: P
               id="username"
               ref={inputRef}
               data-username-input
+              aria-labelledby="username-label"
+              aria-describedby="username-enter-hint"
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}

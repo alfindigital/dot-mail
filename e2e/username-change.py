@@ -13,17 +13,19 @@ async def check(browser, width, height):
     page.on("pageerror", lambda error: errors.append(str(error)))
     try:
         await page.goto(
-            os.environ.get("E2E_BASE_URL", "http://localhost:8080") + "/",
+            os.environ.get("E2E_BASE_URL", "http://localhost:8080") + "/?u=john",
             wait_until="domcontentloaded",
         )
         username = page.get_by_role("textbox", name="Your Gmail username", exact=True)
-        generate = page.get_by_role("button", name="Generate", exact=True)
         results = page.get_by_role("list", name="Generated addresses", exact=True)
         copy_all = page.get_by_role("button", name="Copy all", exact=True)
 
-        await expect(generate).to_be_visible()
-        await username.fill("john")
-        await generate.click()
+        await expect(page.locator("#username-enter-hint")).to_have_text(
+            "Tekan Enter untuk membuat variasi"
+        )
+        await expect(username).to_have_attribute("aria-describedby", "username-enter-hint")
+        print(f"check ok ({width}px): username field exposes the Enter keyboard hint")
+
         await expect(page.get_by_role("heading", name="8 variations", exact=True)).to_be_visible()
         await expect(username).to_have_value("john")
         await results.get_by_role("listitem").first.click()
