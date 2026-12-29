@@ -46,6 +46,10 @@ export function HomePage() {
     });
   }
 
+  function handleUsernameChange() {
+    setResult(null);
+  }
+
   function handlePick(u: string) {
     setExternalValue(u);
     handleGenerate({ username: u, variants: generateDotVariants(u) });
@@ -112,7 +116,11 @@ export function HomePage() {
           </p>
         </section>
 
-        <GeneratorCard onGenerate={handleGenerate} externalValue={externalValue} />
+        <GeneratorCard
+          onGenerate={handleGenerate}
+          onUsernameChange={handleUsernameChange}
+          externalValue={externalValue}
+        />
 
         {result && result.variants.length > 0 ? (
           <ResultsList

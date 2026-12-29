@@ -17,6 +17,7 @@ export interface GenerateResult {
 
 interface Props {
   onGenerate: (result: GenerateResult) => void;
+  onUsernameChange: () => void;
   externalValue?: string;
 }
 
@@ -56,7 +57,7 @@ function useCountUp(target: number, duration = 400) {
   return value;
 }
 
-export function GeneratorCard({ onGenerate, externalValue }: Props) {
+export function GeneratorCard({ onGenerate, onUsernameChange, externalValue }: Props) {
   const t = useT();
   const [value, setValue] = useState("");
   const [touched, setTouched] = useState(false);
@@ -117,7 +118,10 @@ export function GeneratorCard({ onGenerate, externalValue }: Props) {
               autoCapitalize="off"
               spellCheck={false}
               value={value}
-              onChange={(e) => setValue(stripGmailDomain(e.target.value.toLowerCase()))}
+              onChange={(e) => {
+                setValue(stripGmailDomain(e.target.value.toLowerCase()));
+                onUsernameChange();
+              }}
               onBlur={() => setTouched(true)}
               placeholder={t.placeholder}
               className="border-0 bg-transparent focus-visible:ring-0 text-base h-12 px-4"
