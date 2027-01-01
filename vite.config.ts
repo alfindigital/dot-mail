@@ -5,7 +5,6 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   tanstackStart: {
@@ -42,37 +41,5 @@ export default defineConfig({
         ],
       },
     },
-    plugins: [
-      VitePWA({
-        registerType: "autoUpdate",
-        injectRegister: null, // we register from our guarded wrapper only
-        filename: "sw.js",
-        devOptions: { enabled: false },
-        manifest: false, // we ship our own /site.webmanifest
-        workbox: {
-          cleanupOutdatedCaches: true,
-          navigateFallback: "/",
-          navigateFallbackDenylist: [/^\/api\//, /^\/~oauth/, /^\/sitemap\.xml$/],
-          globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,ico,woff2,webmanifest}"],
-          globIgnores: ["**/robots.txt", "**/llms.txt", "**/sitemap.xml"],
-          dontCacheBustURLsMatching: /\.[a-f0-9]{8,}\./,
-          runtimeCaching: [
-            {
-              urlPattern: ({ sameOrigin, request }) =>
-                sameOrigin &&
-                ["script", "style", "worker", "image", "font", "manifest"].includes(
-                  request.destination,
-                ),
-              handler: "CacheFirst",
-              options: {
-                cacheName: "dotmail-static-assets",
-                expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },
-                cacheableResponse: { statuses: [200] },
-              },
-            },
-          ],
-        },
-      }),
-    ],
   },
 });
