@@ -21,7 +21,7 @@ async def check(browser, width, height):
         copy_all = page.get_by_role("button", name="Copy all", exact=True)
 
         await expect(page.locator("#username-enter-hint")).to_have_text(
-            "Tekan Enter untuk membuat variasi"
+            "Press Enter to generate variations"
         )
         await expect(username).to_have_attribute("aria-describedby", "username-enter-hint")
         print(f"check ok ({width}px): username field exposes the Enter keyboard hint")
